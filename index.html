@@ -1,0 +1,1095 @@
+<title>Peta Kode SIGAP</title>
+<style>
+  :root {
+    --paper: #F2F5F9;
+    --surface: #FFFFFF;
+    --surface-2: #E7EDF6;
+    --surface-3: #DCE5F1;
+    --ink: #14202E;
+    --ink-dim: #4C5C70;
+    --ink-faint: #8496AC;
+    --border: #D6DFEA;
+    --border-strong: #B9C6D6;
+    --blue: #1B4F8C;
+    --blue-ink: #123863;
+    --blue-soft: #E4EDF9;
+    --blue-line: rgba(27,79,140,.30);
+    --gold: #93630F;
+    --gold-ink: #6E4A0B;
+    --gold-soft: #FBF0DC;
+    --gold-line: rgba(147,99,15,.32);
+    --good: #187152;
+    --good-soft: #E4F5EC;
+    --good-line: rgba(24,113,82,.30);
+    --warn: #9C4221;
+    --warn-soft: #FBEAE1;
+    --code-bg: #0E1A28;
+    --code-ink: #CFE3F7;
+    --code-dim: #6E8AAA;
+    --code-key: #8FC4FA;
+    --shadow-sm: 0 1px 2px rgba(20,32,46,.05);
+    --shadow-md: 0 1px 2px rgba(20,32,46,.05), 0 10px 26px rgba(20,32,46,.07);
+    --font-mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    --font-sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0A1420;
+      --surface: #101F30;
+      --surface-2: #16283C;
+      --surface-3: #1D3149;
+      --ink: #E7EEF7;
+      --ink-dim: #A9BAD0;
+      --ink-faint: #6E819A;
+      --border: #223751;
+      --border-strong: #304A69;
+      --blue: #7CB3EF;
+      --blue-ink: #CFE4FB;
+      --blue-soft: rgba(124,179,239,.14);
+      --blue-line: rgba(124,179,239,.35);
+      --gold: #E3B564;
+      --gold-ink: #F3DBA8;
+      --gold-soft: rgba(227,181,100,.14);
+      --gold-line: rgba(227,181,100,.38);
+      --good: #57D9A6;
+      --good-soft: rgba(87,217,166,.13);
+      --good-line: rgba(87,217,166,.32);
+      --warn: #F0916A;
+      --warn-soft: rgba(240,145,106,.14);
+      --code-bg: #060D16;
+      --code-ink: #BFE1FF;
+      --code-dim: #587293;
+      --code-key: #8FC4FA;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.35);
+      --shadow-md: 0 1px 2px rgba(0,0,0,.35), 0 14px 34px rgba(0,0,0,.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0A1420;
+    --surface: #101F30;
+    --surface-2: #16283C;
+    --surface-3: #1D3149;
+    --ink: #E7EEF7;
+    --ink-dim: #A9BAD0;
+    --ink-faint: #6E819A;
+    --border: #223751;
+    --border-strong: #304A69;
+    --blue: #7CB3EF;
+    --blue-ink: #CFE4FB;
+    --blue-soft: rgba(124,179,239,.14);
+    --blue-line: rgba(124,179,239,.35);
+    --gold: #E3B564;
+    --gold-ink: #F3DBA8;
+    --gold-soft: rgba(227,181,100,.14);
+    --gold-line: rgba(227,181,100,.38);
+    --good: #57D9A6;
+    --good-soft: rgba(87,217,166,.13);
+    --good-line: rgba(87,217,166,.32);
+    --warn: #F0916A;
+    --warn-soft: rgba(240,145,106,.14);
+    --code-bg: #060D16;
+    --code-ink: #BFE1FF;
+    --code-dim: #587293;
+    --code-key: #8FC4FA;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.35);
+    --shadow-md: 0 1px 2px rgba(0,0,0,.35), 0 14px 34px rgba(0,0,0,.4);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--font-sans); line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+  h1, h2, h3 { text-wrap: balance; margin: 0; font-family: var(--font-mono); }
+  p { margin: 0; }
+  a { color: inherit; }
+  ::selection { background: var(--blue-soft); }
+
+  /* ---------- corner-tick motif (registration marks, blueprint-style) ---------- */
+  .ticks { position: relative; }
+  .ticks::before, .ticks::after {
+    content: ""; position: absolute; width: 9px; height: 9px;
+    border-color: var(--border-strong); opacity: .8;
+  }
+  .ticks::before { top: -1px; left: -1px; border-top: 1.5px solid; border-left: 1.5px solid; }
+  .ticks::after { bottom: -1px; right: -1px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+  /* ---------- topbar ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 6px;
+    border: 1.5px solid var(--blue-line); background: var(--blue-soft);
+    color: var(--blue); display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-weight: 700; font-size: .8rem; flex-shrink: 0;
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand-eyebrow {
+    font-size: .62rem; font-weight: 700; letter-spacing: .12em; color: var(--ink-faint);
+    text-transform: uppercase; font-family: var(--font-mono);
+  }
+  .brand-title { font-size: .95rem; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+
+  .search-wrap { position: relative; flex: 1 1 240px; min-width: 180px; max-width: 420px; }
+  .search-wrap input {
+    width: 100%; font: inherit; font-family: var(--font-sans); font-size: .85rem;
+    padding: 9px 34px 9px 34px; border-radius: 7px; border: 1.5px solid var(--border);
+    background: var(--surface-2); color: var(--ink); outline: none;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .search-wrap input:focus { border-color: var(--blue-line); background: var(--surface); }
+  .search-wrap input::placeholder { color: var(--ink-faint); }
+  .search-ico {
+    position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+    width: 15px; height: 15px; color: var(--ink-faint); pointer-events: none;
+  }
+  .search-clear {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    width: 22px; height: 22px; border-radius: 5px; border: none; background: transparent;
+    color: var(--ink-faint); cursor: pointer; display: none; align-items: center; justify-content: center;
+    font-size: .95rem; line-height: 1;
+  }
+  .search-clear:hover { background: var(--surface-3); color: var(--ink); }
+  .search-clear.show { display: flex; }
+
+  .legend { display: flex; gap: 6px; flex-shrink: 0; }
+  .legend button {
+    font: inherit; font-family: var(--font-mono); font-size: .68rem; font-weight: 700;
+    letter-spacing: .02em; padding: 7px 11px; border-radius: 7px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; transition: all .15s ease;
+    background: var(--surface-2); border: 1.5px solid var(--border); color: var(--ink-dim);
+  }
+  .legend button .dot { width: 7px; height: 7px; border-radius: 2px; flex-shrink: 0; }
+  .legend button[data-file="gs"] .dot { background: var(--blue); }
+  .legend button[data-file="html"] .dot { background: var(--gold); }
+  .legend button.active[data-file="gs"] { background: var(--blue-soft); border-color: var(--blue-line); color: var(--blue-ink); }
+  .legend button.active[data-file="html"] { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-ink); }
+  .legend button:not(.active) { opacity: .55; }
+  .legend button:hover { opacity: 1; }
+
+  /* ---------- shell layout ---------- */
+  .shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 80px; display: flex; gap: 34px; align-items: flex-start; }
+  .rail { position: sticky; top: 66px; width: 216px; flex-shrink: 0; display: none; }
+  .rail-inner { display: flex; flex-direction: column; gap: 1px; max-height: calc(100vh - 96px); overflow-y: auto; padding-right: 4px; }
+  .rail a {
+    text-decoration: none; padding: 7px 10px; border-radius: 6px; font-size: .78rem;
+    color: var(--ink-dim); display: flex; gap: 9px; align-items: baseline; transition: background .12s ease, color .12s ease;
+  }
+  .rail a:hover { background: var(--surface-2); color: var(--ink); }
+  .rail a.current { background: var(--blue-soft); color: var(--blue-ink); font-weight: 600; }
+  .rail a .num { font-family: var(--font-mono); font-size: .68rem; color: var(--ink-faint); flex-shrink: 0; }
+  .rail a.current .num { color: var(--blue); }
+  @media (min-width: 980px) { .rail { display: block; } }
+
+  .content { flex: 1; min-width: 0; max-width: 800px; }
+
+  /* ---------- hero / intro ---------- */
+  .hero { padding-bottom: 22px; margin-bottom: 26px; border-bottom: 1px solid var(--border); }
+  .hero-eyebrow {
+    font-family: var(--font-mono); font-size: .68rem; font-weight: 700; letter-spacing: .14em;
+    color: var(--blue); text-transform: uppercase; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+  }
+  .hero-eyebrow::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .hero h1 { font-size: 1.5rem; font-weight: 700; color: var(--ink); letter-spacing: -.015em; margin-bottom: 10px; }
+  .hero p { font-family: var(--font-sans); font-size: .92rem; color: var(--ink-dim); max-width: 62ch; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-family: var(--font-mono); font-size: .72rem; color: var(--ink-faint); }
+  .hero-meta b { color: var(--ink-dim); font-weight: 600; }
+
+  /* ---------- quick answer table ---------- */
+  .quick { margin-bottom: 40px; }
+  .quick-title { font-size: .82rem; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+  .quick-sub { font-family: var(--font-sans); font-size: .8rem; color: var(--ink-faint); margin-bottom: 14px; }
+  .quick-list { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow-sm); }
+  .quick-row {
+    display: flex; align-items: center; gap: 14px; padding: 12px 16px; text-decoration: none; color: inherit;
+    border-top: 1px solid var(--border); transition: background .12s ease;
+  }
+  .quick-row:first-child { border-top: none; }
+  .quick-row:hover { background: var(--surface-2); }
+  .quick-q { font-family: var(--font-sans); font-size: .84rem; font-weight: 600; color: var(--ink); flex: 1 1 auto; min-width: 0; }
+  .quick-a { font-family: var(--font-mono); font-size: .72rem; color: var(--ink-faint); flex-shrink: 0; display: none; }
+  @media (min-width: 700px) { .quick-a { display: block; } }
+  .quick-arrow { flex-shrink: 0; color: var(--ink-faint); font-size: .8rem; }
+
+  /* ---------- sheet sections ---------- */
+  .sheet { margin-bottom: 46px; scroll-margin-top: 80px; }
+  .sheet-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+  .sheet-num {
+    font-family: var(--font-mono); font-size: .72rem; font-weight: 700; color: var(--blue);
+    background: var(--blue-soft); border: 1px solid var(--blue-line); border-radius: 5px;
+    padding: 2px 7px; flex-shrink: 0;
+  }
+  .sheet-title { font-size: 1.02rem; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+  .sheet-desc { font-family: var(--font-sans); font-size: .84rem; color: var(--ink-dim); max-width: 64ch; margin: 8px 0 18px; }
+
+  .cards { display: flex; flex-direction: column; gap: 10px; }
+
+  /* ---------- component card ---------- */
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+    padding: 15px 17px; box-shadow: var(--shadow-sm); transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 5px; }
+  .card-title { font-family: var(--font-sans); font-size: .9rem; font-weight: 700; color: var(--ink); }
+  .card-tag {
+    font-family: var(--font-mono); font-size: .62rem; font-weight: 700; letter-spacing: .04em;
+    padding: 2px 7px; border-radius: 4px; flex-shrink: 0; white-space: nowrap; text-transform: uppercase;
+  }
+  .card-tag.new { background: var(--good-soft); color: var(--good); border: 1px solid var(--good-line); }
+  .card-desc { font-family: var(--font-sans); font-size: .83rem; color: var(--ink-dim); margin-bottom: 12px; max-width: 66ch; }
+  .card-desc code { font-family: var(--font-mono); font-size: .82em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; color: var(--ink); }
+
+  .refs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ref {
+    display: inline-flex; align-items: baseline; gap: 6px; font-family: var(--font-mono); font-size: .72rem;
+    padding: 4px 9px; border-radius: 6px; border: 1px solid; white-space: nowrap;
+  }
+  .ref.gs { background: var(--blue-soft); border-color: var(--blue-line); color: var(--blue-ink); }
+  .ref.html { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-ink); }
+  .ref .file { opacity: .68; font-size: .92em; }
+  .ref .fn { font-weight: 700; }
+  .ref .ln { font-variant-numeric: tabular-nums; opacity: .72; }
+
+  /* ---------- logic / formula block ---------- */
+  .logic {
+    margin-top: 12px; background: var(--code-bg); border-radius: 7px; padding: 12px 14px 13px;
+    overflow-x: auto;
+  }
+  .logic-label {
+    font-family: var(--font-mono); font-size: .62rem; font-weight: 700; letter-spacing: .1em;
+    color: var(--code-dim); text-transform: uppercase; margin-bottom: 7px;
+  }
+  .logic pre { margin: 0; font-family: var(--font-mono); font-size: .78rem; color: var(--code-ink); line-height: 1.65; white-space: pre; }
+  .logic .k { color: var(--code-key); }
+  .logic .c { color: var(--code-dim); font-style: italic; }
+
+  /* ---------- sheet map table (SHEET 01) ---------- */
+  .sheetmap { display: flex; flex-direction: column; gap: 12px; }
+  .smcard { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; overflow: hidden; box-shadow: var(--shadow-sm); }
+  .smhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 15px; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .smhead .name { font-family: var(--font-mono); font-weight: 700; font-size: .82rem; color: var(--ink); }
+  .smhead .desc { font-family: var(--font-sans); font-size: .74rem; color: var(--ink-faint); }
+  .smcols { padding: 10px 15px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .smcol { font-family: var(--font-mono); font-size: .72rem; color: var(--ink-dim); white-space: nowrap; }
+  .smcol b { color: var(--ink-faint); font-weight: 700; }
+
+  /* ---------- role matrix ---------- */
+  .matrix-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); box-shadow: var(--shadow-sm); }
+  table.matrix { border-collapse: collapse; width: 100%; font-size: .8rem; min-width: 480px; }
+  table.matrix th, table.matrix td { padding: 9px 13px; text-align: center; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  table.matrix th { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .04em; color: var(--ink-faint); text-transform: uppercase; text-align: left; background: var(--surface-2); }
+  table.matrix td:first-child, table.matrix th:first-child { text-align: left; font-family: var(--font-sans); font-weight: 600; color: var(--ink); }
+  table.matrix tr:last-child td { border-bottom: none; }
+  .yes { color: var(--good); font-weight: 700; }
+  .no { color: var(--ink-faint); }
+
+  /* ---------- footer ---------- */
+  .foot { margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; align-items: center; }
+  .foot p { font-family: var(--font-mono); font-size: .7rem; color: var(--ink-faint); }
+
+  .empty-state { display: none; padding: 40px 0; text-align: center; font-family: var(--font-sans); color: var(--ink-faint); font-size: .85rem; }
+  .empty-state.show { display: block; }
+
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--blue); outline-offset: 2px;
+  }
+</style>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark ticks">SG</div>
+      <div class="brand-text">
+        <span class="brand-eyebrow">Peta Kode &middot; Rujukan</span>
+        <span class="brand-title">SIGAP — Gudang Inventory</span>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="q" type="text" placeholder="Cari fitur, fungsi, atau kata kunci…" autocomplete="off">
+      <button class="search-clear" id="qClear" title="Bersihkan pencarian">&times;</button>
+    </div>
+    <div class="legend">
+      <button type="button" class="active" data-file="gs"><span class="dot"></span>Code.gs</button>
+      <button type="button" class="active" data-file="html"><span class="dot"></span>Index.html</button>
+    </div>
+  </div>
+</div>
+
+<div class="shell">
+
+  <nav class="rail">
+    <div class="rail-inner" id="railList"></div>
+  </nav>
+
+  <main class="content">
+
+    <div class="hero">
+      <div class="hero-eyebrow">Dokumen rujukan internal</div>
+      <h1>Cara kerja SIGAP, dan di baris kode mana</h1>
+      <p>
+        Halaman ini memetakan setiap fitur SIGAP ke fungsi dan nomor baris yang sebenarnya di
+        <code style="font-family:var(--font-mono); background:var(--surface-2); padding:1px 5px; border-radius:4px;">Code.gs</code>
+        (backend Apps Script) dan
+        <code style="font-family:var(--font-mono); background:var(--surface-2); padding:1px 5px; border-radius:4px;">Index.html</code>
+        (frontend). Dipakai untuk menjawab pertanyaan seperti &ldquo;barcode itu digenerate dari mana&rdquo; atau
+        &ldquo;formula FIFO ada di kode yang mana&rdquo; tanpa perlu membuka ulang seluruh file.
+      </p>
+      <div class="hero-meta">
+        <span><b>Code.gs</b> &middot; 2.671 baris &middot; 90+ fungsi</span>
+        <span><b>Index.html</b> &middot; 8.761 baris &middot; 260+ fungsi</span>
+        <span>Nomor baris mengacu ke versi berjalan saat ini</span>
+      </div>
+    </div>
+
+    <div class="quick">
+      <div class="quick-title">Jawaban cepat</div>
+      <div class="quick-sub">Klik untuk lompat ke penjelasan lengkap beserta rujukan kodenya.</div>
+      <div class="quick-list" id="quickList">
+        <!-- diisi oleh JS dari data QUICK di bawah -->
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SHEET 01 — STRUKTUR DATA -->
+    <!-- ============================================================ -->
+    <section class="sheet" id="s01" data-title="Struktur Data (Google Sheet)">
+      <div class="sheet-head"><span class="sheet-num">01</span><h2 class="sheet-title">Struktur Data — Sheet Spreadsheet</h2></div>
+      <p class="sheet-desc">SIGAP tidak punya database sendiri — semua data hidup di 7 sheet dalam satu spreadsheet Google. Konstanta nama sheet didefinisikan di <span class="ref gs" style="padding:1px 6px;"><span class="fn">Code.gs</span><span class="ln">L15–25</span></span>.</p>
+
+      <div class="sheetmap">
+        <div class="smcard">
+          <div class="smhead"><span class="name">AWAL</span><span class="desc">Master Item — satu-satunya sumber kebenaran nama, UOM, status, lokasi</span></div>
+          <div class="smcols">
+            <span class="smcol"><b>A</b> Nama Item (kode+nama)</span><span class="smcol"><b>B</b> UOM</span>
+            <span class="smcol"><b>C</b> Nama+UOM</span><span class="smcol"><b>D</b> ALT UOM</span>
+            <span class="smcol"><b>F</b> STATUS</span><span class="smcol"><b>I</b> Lokasi (Gudang/Transit)</span>
+          </div>
+        </div>
+        <div class="smcard">
+          <div class="smhead"><span class="name">IN</span><span class="desc">Setiap baris = satu transaksi barang masuk (termasuk stock awal &amp; adjustment opname)</span></div>
+          <div class="smcols">
+            <span class="smcol"><b>A</b> Key</span><span class="smcol"><b>B</b> Tanggal</span><span class="smcol"><b>C</b> No DO</span>
+            <span class="smcol"><b>D</b> Nama Item</span><span class="smcol"><b>E</b> QTY</span><span class="smcol"><b>F</b> UOM</span>
+            <span class="smcol"><b>H</b> Exp Date</span><span class="smcol"><b>J</b> No PGR</span><span class="smcol"><b>K</b> Ket (Gudang/Transit)</span>
+          </div>
+        </div>
+        <div class="smcard">
+          <div class="smhead"><span class="name">OUT</span><span class="desc">Setiap baris = satu transaksi barang keluar (termasuk adjustment &amp; transit)</span></div>
+          <div class="smcols">
+            <span class="smcol"><b>A</b> Key</span><span class="smcol"><b>B</b> Tanggal</span><span class="smcol"><b>C</b> No SPB</span>
+            <span class="smcol"><b>D</b> Nama Item</span><span class="smcol"><b>E</b> QTY</span><span class="smcol"><b>J</b> Kategori</span><span class="smcol"><b>K</b> Status</span>
+          </div>
+        </div>
+        <div class="smcard">
+          <div class="smhead"><span class="name">OPNAME</span><span class="desc">Hasil cut-off stock opname; selisih otomatis menulis baris ke IN/OUT</span></div>
+          <div class="smcols">
+            <span class="smcol"><b>A</b> Key</span><span class="smcol"><b>C</b> Periode</span><span class="smcol"><b>D</b> Nama Item</span>
+            <span class="smcol"><b>F</b> Stock Sistem</span><span class="smcol"><b>G</b> Stock Fisik</span><span class="smcol"><b>H</b> Selisih</span>
+            <span class="smcol"><b>I</b> Jenis Adjustment</span><span class="smcol"><b>K</b> Ref Adjustment</span>
+          </div>
+        </div>
+        <div class="smcard">
+          <div class="smhead"><span class="name">USERS</span><span class="desc">Akun login. Kolom F/G (audit) ditambahkan belakangan — aditif, tak mengubah A–E</span></div>
+          <div class="smcols">
+            <span class="smcol"><b>A</b> Username</span><span class="smcol"><b>B</b> Password Hash (SHA-256)</span><span class="smcol"><b>C</b> Nama</span>
+            <span class="smcol"><b>D</b> Role</span><span class="smcol"><b>E</b> Status</span><span class="smcol"><b>F</b> Updated At</span><span class="smcol"><b>G</b> Updated By</span>
+          </div>
+        </div>
+        <div class="smcard">
+          <div class="smhead"><span class="name">EXP_STATUS</span><span class="desc">Overlay penandaan manual (Habis/Retur/dll) — TIDAK pernah mengubah data di sheet IN</span></div>
+          <div class="smcols">
+            <span class="smcol"><b>A</b> Key (= key baris IN)</span><span class="smcol"><b>D</b> Status</span><span class="smcol"><b>E</b> Updated At</span><span class="smcol"><b>F</b> Updated By</span>
+          </div>
+        </div>
+        <div class="smcard">
+          <div class="smhead"><span class="name">ITEM_IMAGES</span><span class="desc">Metadata foto item. File asli disimpan di Google Drive, bukan di sheet ini</span></div>
+          <div class="smcols">
+            <span class="smcol"><b>A</b> Item Key</span><span class="smcol"><b>C</b> Image URL</span><span class="smcol"><b>D</b> File ID</span>
+            <span class="smcol"><b>F</b> Mime Type</span><span class="smcol"><b>G</b> Status (Active/Inactive/Deleted)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SHEET 02 — LOGIN, SESI & ROLE -->
+    <!-- ============================================================ -->
+    <section class="sheet" id="s02" data-title="Login, Sesi &amp; Role">
+      <div class="sheet-head"><span class="sheet-num">02</span><h2 class="sheet-title">Login, Sesi &amp; Otorisasi Role</h2></div>
+      <p class="sheet-desc">Password di-hash SHA-256, sesi disimpan 6 jam di CacheService. Role diperiksa dua kali — sekali untuk tampilan, sekali lagi di server agar tidak bisa ditembus lewat console browser.</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-top"><span class="card-title">Login &amp; hash password</span></div>
+          <p class="card-desc">Password user dicocokkan sebagai hash SHA-256, bukan teks polos. Token sesi acak (UUID) disimpan di cache selama 21.600 detik (6 jam) dan diperpanjang otomatis setiap dipakai.</p>
+          <div class="refs">
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">loginUser()</span><span class="ln">L1821</span></span>
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">hashPassword_()</span><span class="ln">L1777</span></span>
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">checkSession()</span><span class="ln">L1861</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">doLogin()</span><span class="ln">L7378</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">initAuth()</span><span class="ln">L7359</span></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="card-title">Logout &amp; bersih-bersih sesi</span></div>
+          <p class="card-desc">Logout tidak lagi memuat ulang halaman (dulu menyebabkan layar blank di iframe Apps Script). Sekarang seluruh state lokal dikosongkan lalu layar login ditampilkan lagi di tempat.</p>
+          <div class="refs">
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">doLogout()</span><span class="ln">L7415</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">_resetAppState()</span><span class="ln">L7447</span></span>
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">logoutUser()</span><span class="ln">L1878</span></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="card-title">Gerbang role di backend — <em style="font-style:normal;color:var(--ink-faint);">bukan cuma sembunyikan menu</em></span></div>
+          <p class="card-desc">Setiap fungsi backend yang sensitif (CRUD Master, Opname, User Management, upload foto) memanggil <code>requireRole_()</code> di baris pertama. Kalau token tidak valid atau role tidak sesuai, fungsi langsung berhenti dan mengembalikan pesan &ldquo;Akses ditolak&rdquo; — jadi tidak bisa ditembus dengan memanggil fungsi langsung dari console browser.</p>
+          <div class="refs">
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">requireRole_()</span><span class="ln">L159</span></span>
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">normalizeUserRole_()</span><span class="ln">L128</span></span>
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">getSessionUser_()</span><span class="ln">L140</span></span>
+          </div>
+          <div class="logic">
+            <div class="logic-label">Contoh pemakaian</div>
+            <pre>function updateMasterItem(payload) {
+  <span class="c">// hanya lolos jika role = ADMIN atau MANAGER</span>
+  <span class="k">const</span> auth = requireRole_(payload.token, ROLES_OPERASIONAL);
+  <span class="k">if</span> (!auth.success) <span class="k">return</span> auth;  <span class="c">// berhenti di sini</span>
+  ...
+}</pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="card-title">Gerbang navigasi di frontend</span></div>
+          <p class="card-desc">Selain tombol menu yang disembunyikan, <code>switchTab()</code> sendiri menolak pindah tab kalau role tidak berhak — jadi memanggil <code>switchTab('tab-master')</code> langsung dari console pun tetap ditolak dengan pesan yang sama.</p>
+          <div class="refs">
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">_canAccess()</span><span class="ln">L7328</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">applyRoleUI()</span><span class="ln">L7577</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">_normalizeRole()</span><span class="ln">L7316</span></span>
+          </div>
+        </div>
+      </div>
+
+      <p class="quick-sub" style="margin:22px 0 10px;">Hak akses tiap role — didefinisikan sebagai <span class="ref gs" style="padding:1px 6px;"><span class="fn">ROLE_TABS</span></span> di Index.html dan dicerminkan oleh <span class="ref gs" style="padding:1px 6px;"><span class="fn">ROLES_OPERASIONAL / ROLES_USER_ADMIN</span></span> di Code.gs:</p>
+      <div class="matrix-wrap">
+        <table class="matrix">
+          <thead><tr><th>Fitur</th><th>Admin</th><th>Manager</th><th>Stock Keeper</th></tr></thead>
+          <tbody>
+            <tr><td>Dashboard, Data Masuk/Keluar, Kartu Stock, Exp Monitor</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Master Item (lihat, tambah, edit, hapus, upload foto)</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td></tr>
+            <tr><td>Stock Opname &amp; Laporan Opname</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td></tr>
+            <tr><td>User Management</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SHEET 03 — MASTER ITEM -->
+    <!-- ============================================================ -->
+    <section class="sheet" id="s03" data-title="Master Item">
+      <div class="sheet-head"><span class="sheet-num">03</span><h2 class="sheet-title">Master Item</h2></div>
+      <p class="sheet-desc">Sheet AWAL adalah <em>satu-satunya</em> sumber kebenaran nama item, UOM, status aktif/nonaktif, dan lokasi. Kartu Stock, dropdown transaksi, KPI, dan Stock Opname semuanya membaca dari sini — bukan menyimpan salinan sendiri.</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-top"><span class="card-title">Kenapa nama di database ada kode <code>[IB116]</code> tapi di layar bersih?</span></div>
+          <p class="card-desc">Database menyimpan nama asli lengkap dengan kode internal (identifier item, dipakai untuk relasi transaksi &amp; barcode). Tampilan memotong kode itu lewat fungsi <code>stripCode()</code> — ada versi kembar di backend dan frontend supaya hasilnya selalu konsisten.</p>
+          <div class="refs">
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">stripCode()</span><span class="ln">L3350</span></span>
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">stripCode_()</span><span class="ln">L98</span></span>
+          </div>
+          <div class="logic">
+            <div class="logic-label">Rule</div>
+            <pre>"[IB11600002]Air Galon"  →  stripCode()  →  "Air Galon"
+<span class="c">// regex: buang semua isi tanda kurung siku di awal string</span>
+name.replace(<span class="k">/^\[[^\]]*\]\s*/</span>, '')</pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="card-title">CRUD Master Item</span></div>
+          <p class="card-desc">Tambah, edit, hapus item. Pencarian baris pakai <code>findMasterRowByName_()</code> berdasar nama asli (bukan nomor baris) supaya tetap benar walau baris lain sudah bergeser karena tambah/hapus sebelumnya.</p>
+          <div class="refs">
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">addMasterItem()</span><span class="ln">L321</span></span>
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">updateMasterItem()</span><span class="ln">L375</span></span>
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">deleteMasterItem()</span><span class="ln">L435</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">saveMasterItem()</span><span class="ln">L5919</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">renderMasterTable()</span><span class="ln">L5315</span></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="card-title">Filter default: Aktif dulu, baru bisa lihat Semua</span></div>
+          <p class="card-desc">Saat tab Master Item dibuka, filter status otomatis diset ke AKTIF. Tombol segmen (Aktif/Nonaktif/Semua) dan filter Grup+Lokasi yang sudah ada sebelumnya digabung jadi satu mekanisme facet yang sama.</p>
+          <div class="refs">
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">setMasterStatusFilter()</span><span class="ln">L5272</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">toggleMasterFacet()</span><span class="ln">L5252</span></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="card-title">Menyusun ulang nama saat edit (kode dipertahankan otomatis)</span></div>
+          <p class="card-desc">User hanya mengetik nama bersih di modal edit; kode internal lama disisipkan kembali otomatis sebelum dikirim ke server, supaya identifier item di semua transaksi tidak pernah berubah tanpa sengaja.</p>
+          <div class="refs">
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">_composeMasterItemName()</span><span class="ln">L5485</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">openEditMasterModal()</span><span class="ln">L5432</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SHEET 04 — FOTO ITEM -->
+    <!-- ============================================================ -->
+    <section class="sheet" id="s04" data-title="Foto Item">
+      <div class="sheet-head"><span class="sheet-num">04</span><h2 class="sheet-title">Foto Item — Upload, Kamera &amp; Penyimpanan</h2></div>
+      <p class="sheet-desc">Prinsipnya: <b>Google Drive menyimpan file gambar</b>, <b>sheet ITEM_IMAGES hanya menyimpan metadatanya</b> (URL, ID file, status). Binary gambar tidak pernah masuk ke sheet.</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-top"><span class="card-title">Alur upload dari galeri</span></div>
+          <p class="card-desc">File dibaca jadi base64 di browser, divalidasi (format &amp; ukuran) dua kali — sekali di frontend untuk respons cepat, sekali lagi di backend karena validasi frontend bisa dilewati. File disimpan ke folder Drive khusus, lalu metadatanya ditulis ke ITEM_IMAGES.</p>
+          <div class="refs">
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">_onMasterImageSelected()</span><span class="ln">L5742</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">_uploadItemImage()</span><span class="ln">L5773</span></span>
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">uploadItemImage()</span><span class="ln">L2277</span></span>
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">getOrCreateItemImageFolder_()</span><span class="ln">L2185</span></span>
+          </div>
+          <div class="logic">
+            <div class="logic-label">Batas &amp; format</div>
+            <pre>Format diterima : JPG, JPEG, PNG, WEBP  <span class="c">(MIME + ekstensi dicek)</span>
+Ukuran maksimal : 10 MB per file
+Folder Drive    : "SIGAP_ITEM_IMAGES" — dibuat sekali, ID-nya
+                  di-cache di ScriptProperties (tak pernah bikin folder baru lagi)</pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="card-title">Ambil foto langsung dari kamera</span></div>
+          <p class="card-desc">Dua lapis: kamera langsung di dalam aplikasi (<code>getUserMedia</code>) dengan pratinjau &amp; tombol jepret; kalau izin kamera ditolak atau tidak didukung, otomatis beralih ke aplikasi kamera bawaan perangkat. Hasil jepretan diskalakan ke maksimal 1600px sebelum dikirim.</p>
+          <div class="refs">
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">openItemCamera()</span><span class="ln">L5590</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">captureItemPhoto()</span><span class="ln">L5654</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">useItemPhoto()</span><span class="ln">L5685</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">_acceptImagePayload()</span><span class="ln">L5713</span></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="card-title">Ganti / hapus foto — riwayat tetap aman</span></div>
+          <p class="card-desc">Ganti foto tidak menghapus file lama dari Drive — metadatanya cukup ditandai <code>INACTIVE</code>. Hapus foto menandai <code>DELETED</code> dan memindahkan file ke trash Drive (masih bisa dipulihkan), bukan hapus permanen.</p>
+          <div class="refs">
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">deleteItemImage()</span><span class="ln">L2390</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">deleteItemImageFromModal()</span><span class="ln">L5813</span></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="card-title">Kenapa render tabel tidak lambat walau ratusan foto?</span></div>
+          <p class="card-desc">Metadata seluruh foto dimuat <em>sekali</em> lalu disimpan sebagai <code>Map</code> (itemKey → URL) di memori — bukan satu request per baris. Lookup saat render jadi O(1).</p>
+          <div class="refs">
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">loadItemImages()</span><span class="ln">L5180</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">_imageOf()</span><span class="ln">L5205</span></span>
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">getItemImages()</span><span class="ln">L2226</span></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="card-title">Foto di Kartu Stock: bisa dilihat, tidak bisa diubah</span></div>
+          <p class="card-desc"><code>openImagePreview()</code> menerima parameter <code>readOnly</code>. Kalau dipanggil dari Kartu Stock, seluruh baris tombol aksi (ganti/hapus) disembunyikan — berlaku untuk semua role termasuk Admin, karena maksudnya memang preview-only di halaman itu.</p>
+          <div class="refs">
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">openImagePreview(nama, true)</span><span class="ln">L5859</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SHEET 05 — BARCODE -->
+    <!-- ============================================================ -->
+    <section class="sheet" id="s05" data-title="Barcode: Generate &amp; Scan">
+      <div class="sheet-head"><span class="sheet-num">05</span><h2 class="sheet-title">Barcode — Generate &amp; Scan</h2></div>
+      <p class="sheet-desc">Dua arah berbeda: <b>generate</b> membuat simbol Data Matrix dari nama item untuk dicetak, <b>scan</b> membaca kamera/foto untuk mencari item. Keduanya pakai library eksternal yang beda.</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-top"><span class="card-title">Generate &amp; cetak barcode <span class="card-tag new">frontend murni</span></span></div>
+          <p class="card-desc">Barcode <b>tidak pernah disimpan</b> — digambar ulang setiap kali modal dibuka, dengan library <code>bwip-js</code> (dimuat dari CDN), simbologi Data Matrix. Isinya adalah nama bersih hasil <code>stripCode()</code>, bukan kode internal.</p>
+          <div class="refs">
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">openBarcodePrintModal()</span><span class="ln">L8662</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">bwipjs.toCanvas(...)</span><span class="ln">L8670</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">printBarcode()</span><span class="ln">L8700</span></span>
+          </div>
+          <div class="logic">
+            <div class="logic-label">Panggilan bwip-js</div>
+            <pre>bwipjs.toCanvas(<span class="k">'barcode-canvas'</span>, {
+  bcid:   <span class="k">'datamatrix'</span>,   <span class="c">// simbologi 2D, bukan barcode garis</span>
+  text:   currentPrintBarcode,   <span class="c">// = stripCode(namaItem)</span>
+  scale:  4,
+  format: <span class="k">'square'</span>          <span class="c">// dipaksa kotak persis, bukan memanjang</span>
+});</pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="card-title">Cetak ke printer</span></div>
+          <p class="card-desc">Isi canvas diubah dulu jadi gambar PNG (<code>toDataURL</code>) sebelum dikirim ke jendela cetak — canvas mentah tidak bisa disalin langsung sebagai HTML, itu sebabnya versi lama sempat menghasilkan cetakan blank.</p>
+          <div class="refs">
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">printBarcode()</span><span class="ln">L8700</span></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="card-title">Scan barcode dengan kamera</span></div>
+          <p class="card-desc">Memakai library <code>html5-qrcode</code> untuk membaca kamera live. Kalau kamera gagal dibuka, ada jalur cadangan: ambil foto lalu baca dari gambar, dan kalau kode tetap tidak terbaca, dicoba OCR nama item dengan <code>Tesseract.js</code>.</p>
+          <div class="refs">
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">openBarcodeScanner()</span><span class="ln">L6981</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">scanFromPhoto()</span><span class="ln">L7075</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">_tryOcrNameFallback()</span><span class="ln">L7160</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">_onBarcodeScanned()</span><span class="ln">L7186</span></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="card-title">Kode hasil scan → item Master</span></div>
+          <p class="card-desc">Teks hasil scan dicocokkan ke index <code>Map</code> (dibangun sekali dari Master Item) berdasarkan nama <em>asli</em> (dengan kode), bukan nama bersih — karena barcode fisik berisi identifier internal.</p>
+          <div class="refs">
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">_findItemByBarcode()</span><span class="ln">L7111</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">_findItemByName()</span><span class="ln">L7130</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SHEET 06 — KARTU STOCK -->
+    <!-- ============================================================ -->
+    <section class="sheet" id="s06" data-title="Kartu Stock">
+      <div class="sheet-head"><span class="sheet-num">06</span><h2 class="sheet-title">Kartu Stock</h2></div>
+      <p class="sheet-desc">Dihitung dari nol setiap kali (bukan disimpan permanen di sheet) dengan membaca seluruh sheet IN dan OUT, lalu di-cache 120 detik supaya tidak menghitung ulang ribuan baris setiap ganti tab.</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-top"><span class="card-title">Formula inti: Sisa Stock</span></div>
+          <p class="card-desc">Rule khusus: baris IN dengan <code>NO PGR = "STOCK AWAL"</code> masuk ke bucket <em>Awal</em>, bukan dihitung sebagai <em>Masuk</em> — supaya stock opening tidak menggelembungkan angka pemasukan.</p>
+          <div class="refs">
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">getStockCardData()</span><span class="ln">L944</span></span>
+          </div>
+          <div class="logic">
+            <div class="logic-label">Formula</div>
+            <pre>Sisa Stock = Stock Awal + Masuk (IN) − Keluar (OUT)
+
+<span class="c">// pengecualian:</span>
+<span class="k">jika</span> baris IN punya NO PGR = "STOCK AWAL"
+  → masuk ke bucket Awal, BUKAN Masuk</pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="card-title">Forecast &amp; alert stok rendah</span></div>
+          <p class="card-desc">Rata-rata keluar per bulan dihitung dari total OUT sebelum bulan berjalan, dibagi jumlah bulan sejak transaksi OUT pertama item itu. Item ditandai perlu restock kalau sisa stock lebih kecil dari rata-rata tersebut <em>dan</em> lokasinya Gudang (bukan Transit).</p>
+          <div class="refs">
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">getStockCardData()</span><span class="ln">L944</span> <span style="opacity:.6;">— blok avgOut &amp; alert</span></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="card-title">Cache 120 detik</span></div>
+          <p class="card-desc">Hasil kalkulasi disimpan di <code>CacheService</code> selama 120 detik. Setiap transaksi IN/OUT/Opname baru wajib memanggil <code>clearStockCache()</code> supaya angka tidak basi.</p>
+          <div class="refs">
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">clearStockCache()</span><span class="ln">L940</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SHEET 07 — DATA MASUK -->
+    <!-- ============================================================ -->
+    <section class="sheet" id="s07" data-title="Data Masuk (IN)">
+      <div class="sheet-head"><span class="sheet-num">07</span><h2 class="sheet-title">Data Masuk (Transaksi IN)</h2></div>
+      <p class="sheet-desc">Satu nomor DO bisa berisi banyak item sekaligus (ditambah ke &ldquo;Daftar Sementara&rdquo; dulu, baru disimpan bersamaan). Kolom Keterangan (Gudang/Transit) terisi otomatis mengikuti lokasi item di Master.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-top"><span class="card-title">Simpan transaksi masuk</span></div>
+          <p class="card-desc">Anti-duplikat: baris dilewati kalau kombinasi tanggal + nama item + qty sudah pernah ada persis sama di sheet IN.</p>
+          <div class="refs">
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">saveInboundData()</span><span class="ln">L484</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">addItemToInCart()</span><span class="ln">L4226</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">saveInbound()</span><span class="ln">L4287</span></span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="card-title">Sinkron Transit → OUT</span></div>
+          <p class="card-desc">Barang masuk yang ditandai Transit otomatis &ldquo;dilempar&rdquo; sebagai baris keluar di sheet OUT, supaya barang lewat gudang saja tidak dianggap menambah stok gudang secara permanen.</p>
+          <div class="refs">
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">syncTransitToOut()</span><span class="ln">L1618</span></span>
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">autoFillInKeterangan()</span><span class="ln">L584</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SHEET 08 — DATA KELUAR -->
+    <!-- ============================================================ -->
+    <section class="sheet" id="s08" data-title="Data Keluar (OUT)">
+      <div class="sheet-head"><span class="sheet-num">08</span><h2 class="sheet-title">Data Keluar (Transaksi OUT)</h2></div>
+      <p class="sheet-desc">Nomor SPB dibuat otomatis dengan format <code>SPB-ddmmyy-urut</code>, nomor urut mengikuti transaksi terakhir pada tanggal yang sama.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-top"><span class="card-title">Simpan transaksi keluar</span></div>
+          <p class="card-desc">Kategori item (Makanan/Minuman/Merchandise/Packaging) ditentukan otomatis dari prefiks kode internal nama item.</p>
+          <div class="refs">
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">saveOutboundData()</span><span class="ln">L778</span></span>
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">getKategoriFromNama()</span><span class="ln">L75</span></span>
+          </div>
+          <div class="logic">
+            <div class="logic-label">Prefiks kode → kategori</div>
+            <pre>[IF...  →  MAKANAN
+[IB...  →  MINUMAN
+[IM...  →  MERCHANDISE
+[IO...  →  PACKAGING</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SHEET 09 — STOCK OPNAME -->
+    <!-- ============================================================ -->
+    <section class="sheet" id="s09" data-title="Stock Opname &amp; Adjustment">
+      <div class="sheet-head"><span class="sheet-num">09</span><h2 class="sheet-title">Stock Opname &amp; Adjustment</h2></div>
+      <p class="sheet-desc">Opname membandingkan stock sistem (hasil kalkulasi Kartu Stock) dengan stock fisik hasil hitung manual, lalu selisihnya otomatis menjadi transaksi adjustment di sheet IN atau OUT.</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-top"><span class="card-title">Formula selisih &amp; jenis adjustment</span></div>
+          <div class="refs">
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">saveOpnameData()</span><span class="ln">L1278</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">saveOpname()</span><span class="ln">L6476</span></span>
+          </div>
+          <div class="logic">
+            <div class="logic-label">Formula</div>
+            <pre>Selisih = Stock Fisik − Stock Sistem
+
+<span class="k">jika</span> Selisih &gt; 0  →  ADJ MASUK   → tulis baris baru ke sheet IN
+<span class="k">jika</span> Selisih &lt; 0  →  ADJ KELUAR  → tulis baris baru ke sheet OUT
+<span class="k">jika</span> Selisih = 0  →  SESUAI      → hanya dicatat, tak ada baris baru</pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="card-title">Edit / hapus Laporan Opname → rekonsiliasi otomatis</span></div>
+          <p class="card-desc">Tiap baris opname dan baris adjustment yang dihasilkannya berbagi KEY yang sama. Kalau hasil opname diedit atau dihapus, baris adjustment terkait di IN/OUT ikut disesuaikan atau dihapus — supaya Kartu Stock tidak menyisakan angka &ldquo;hantu&rdquo;.</p>
+          <div class="refs">
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">updateOpnameReport()</span><span class="ln">L1511</span></span>
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">removeOpnameAdjustmentByKey_()</span><span class="ln">L1462</span></span>
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">writeOpnameAdjustment_()</span><span class="ln">L1482</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">saveOpnameReportEdit()</span><span class="ln">L6701</span></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="card-title">Kenapa Stock Keeper tidak bisa buka menu ini?</span></div>
+          <p class="card-desc">Dibatasi lewat matrix role yang sama seperti Master Item — lihat <a href="#s02" style="color:var(--blue);">Sheet 02</a>.</p>
+          <div class="refs">
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">ROLES_OPERASIONAL</span><span class="ln">L115</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SHEET 10 — EXPIRED MONITOR & FIFO -->
+    <!-- ============================================================ -->
+    <section class="sheet" id="s10" data-title="Expired Monitor &amp; FIFO">
+      <div class="sheet-head"><span class="sheet-num">10</span><h2 class="sheet-title">Expired Monitor &amp; Formula FIFO</h2></div>
+      <p class="sheet-desc">Setiap barang masuk dengan tanggal kedaluwarsa dianggap satu &ldquo;batch&rdquo;. Karena OUT tidak mencatat batch mana yang diambil, sisa per batch diestimasikan dengan alokasi FIFO — First In, First Out.</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-top"><span class="card-title">Formula alokasi FIFO <span class="card-tag new">info saja</span></span></div>
+          <p class="card-desc">Untuk tiap item: seluruh batch IN diurutkan dari tanggal masuk paling awal, lalu total qty OUT item itu &ldquo;dikonsumsi&rdquo; dari batch paling awal dulu sampai habis, baru lanjut ke batch berikutnya. Ini murni angka estimasi untuk tampilan — sheet asli tidak pernah diubah oleh perhitungan ini.</p>
+          <div class="refs">
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">getExpMonitorData()</span><span class="ln">L2474</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">_recomputeExpFifo()</span><span class="ln">L7978</span></span>
+          </div>
+          <div class="logic">
+            <div class="logic-label">Alokasi FIFO (Code.gs L2533–2543)</div>
+            <pre>batches = <span class="k">semua</span> batch IN item ini, urut tanggal masuk (lama → baru)
+sisaOut = total qty OUT item ini
+
+<span class="k">untuk setiap</span> batch (dari yang paling lama):
+  terpakai = min(qty batch, sisaOut)
+  sisaOut -= terpakai
+  sisaBatch = qty batch − terpakai   <span class="c">// inilah "qtySisa" yang ditampilkan</span></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="card-title">Overlay status manual (Habis/Retur/Hilang)</span></div>
+          <p class="card-desc">Penandaan manual disimpan terpisah di sheet EXP_STATUS, bukan menimpa sheet IN — jadi data transaksi asli selalu utuh apa pun status yang dipilih user.</p>
+          <div class="refs">
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">updateExpStatus()</span><span class="ln">L2581</span></span>
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">bulkUpdateExpStatus()</span><span class="ln">L2607</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SHEET 11 — DASHBOARD & KPI -->
+    <!-- ============================================================ -->
+    <section class="sheet" id="s11" data-title="Dashboard &amp; KPI">
+      <div class="sheet-head"><span class="sheet-num">11</span><h2 class="sheet-title">Dashboard &amp; KPI</h2></div>
+      <p class="sheet-desc">Empat kartu KPI dan dua panel &ldquo;Perlu Perhatian&rdquo; — semuanya membaca data yang sudah dimuat di memori (tidak menambah request server saat dashboard dibuka).</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-top"><span class="card-title">KPI &ldquo;SKU Aktif&rdquo; — dari Master Item, bukan Kartu Stock</span></div>
+          <p class="card-desc">Dihitung langsung dari Sheet AWAL: <code>COUNT(item) WHERE status = AKTIF</code>. Sengaja dipisah dari Kartu Stock karena Kartu Stock hanya berisi item yang <em>pernah</em> bertransaksi, sedangkan KPI ini harus mencerminkan seluruh Master Item.</p>
+          <div class="refs">
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">getMasterStats()</span><span class="ln">L238</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">refreshMasterStats()</span><span class="ln">L3242</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">renderDashboard()</span><span class="ln">L8549</span></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="card-title">Panel &ldquo;Segera Expired&rdquo; &amp; &ldquo;Perlu Restock&rdquo;</span></div>
+          <p class="card-desc">Dua panel terpisah, masing-masing sampai 10 item, diurut dari yang paling mendesak. Punya filter kategori sendiri-sendiri (Segera Expired: Makanan/Minuman; Perlu Restock: keempat kategori) yang hanya menggambar ulang panelnya sendiri.</p>
+          <div class="refs">
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">_renderDashExpPanel()</span><span class="ln">L8466</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">_renderDashLowPanel()</span><span class="ln">L8509</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">setDashExpKat()</span><span class="ln">L8452</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">setDashLowKat()</span><span class="ln">L8457</span></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="card-title">Bootstrap — 1 kali round-trip saat login</span></div>
+          <p class="card-desc">Alih-alih 5 request terpisah saat aplikasi dibuka, seluruh data awal (Master, Stock, Outbound, Exp, statistik) digabung jadi satu pemanggilan supaya loading terasa lebih cepat, terutama saat cold-start Apps Script.</p>
+          <div class="refs">
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">getBootstrapData()</span><span class="ln">L1093</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">_bootstrapData()</span><span class="ln">L7527</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SHEET 12 — USER MANAGEMENT -->
+    <!-- ============================================================ -->
+    <section class="sheet" id="s12" data-title="User Management">
+      <div class="sheet-head"><span class="sheet-num">12</span><h2 class="sheet-title">User Management</h2></div>
+      <p class="sheet-desc">Khusus Admin. Password kosong saat mengedit user berarti password lama tidak diubah — bukan direset kosong.</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-top"><span class="card-title">CRUD user</span></div>
+          <div class="refs">
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">listUsers()</span><span class="ln">L1944</span></span>
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">saveUser()</span><span class="ln">L1985</span></span>
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">deleteUser()</span><span class="ln">L2058</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">loadUsers()</span><span class="ln">L6020</span></span>
+            <span class="ref html"><span class="file">Index.html</span><span class="fn">saveUserData()</span><span class="ln">L6174</span></span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="card-title">Proteksi admin terakhir</span></div>
+          <p class="card-desc">Sistem menolak menonaktifkan, menurunkan role, atau menghapus admin aktif <em>terakhir</em> — dicek dengan menghitung jumlah admin aktif lain sebelum perubahan diizinkan.</p>
+          <div class="refs">
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">countActiveAdmins_()</span><span class="ln">L1930</span></span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="card-title">Migrasi role lama (STAFF/VIEWER)</span></div>
+          <p class="card-desc">Sistem lama memakai role STAFF/VIEWER. Alih-alih mengubah data produksi secara paksa, role lama dipetakan otomatis ke STOCK KEEPER setiap kali dibaca (saat login &amp; saat cek sesi) — data mentah di sheet USERS tidak disentuh.</p>
+          <div class="refs">
+            <span class="ref gs"><span class="file">Code.gs</span><span class="fn">normalizeUserRole_()</span><span class="ln">L128</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SHEET 13 — CACHE & PERFORMA -->
+    <!-- ============================================================ -->
+    <section class="sheet" id="s13" data-title="Cache &amp; Performa">
+      <div class="sheet-head"><span class="sheet-num">13</span><h2 class="sheet-title">Cache &amp; Performa</h2></div>
+      <p class="sheet-desc">Tiga cache utama, semua lewat <code>CacheService</code> bawaan Apps Script (bukan disimpan di sheet). Kalau data terasa &ldquo;nyangkut&rdquo; setelah edit langsung di spreadsheet, ini tempat pertama untuk dicurigai.</p>
+      <div class="matrix-wrap">
+        <table class="matrix">
+          <thead><tr><th>Cache</th><th>Masa berlaku</th><th>Dibersihkan oleh</th></tr></thead>
+          <tbody>
+            <tr><td style="text-align:left;font-family:var(--font-mono);">MASTER_DATA_V8</td><td>1 jam</td><td style="text-align:left;font-family:var(--font-mono);font-size:.74rem;">clearMasterCache()</td></tr>
+            <tr><td style="text-align:left;font-family:var(--font-mono);">MASTER_STATS_V1</td><td>1 jam*</td><td style="text-align:left;font-family:var(--font-mono);font-size:.74rem;">clearMasterCache() / force:true</td></tr>
+            <tr><td style="text-align:left;font-family:var(--font-mono);">STOCK_CARD_V9</td><td>120 detik</td><td style="text-align:left;font-family:var(--font-mono);font-size:.74rem;">clearStockCache()</td></tr>
+            <tr><td style="text-align:left;font-family:var(--font-mono);">SESS_&lt;token&gt;</td><td>6 jam, diperpanjang tiap dipakai</td><td style="text-align:left;font-family:var(--font-mono);font-size:.74rem;">logoutUser()</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="quick-sub" style="margin-top:10px;">* Tombol Refresh di dashboard memanggil <span class="ref gs" style="padding:1px 6px;"><span class="fn">getMasterStats({force:true})</span></span> untuk melewati cache sepenuhnya — dipakai kalau status item baru saja diedit langsung di spreadsheet, bukan lewat aplikasi.</p>
+    </section>
+
+    <div class="empty-state" id="emptyState">Tidak ada yang cocok. Coba kata kunci lain atau nyalakan kembali kedua filter file.</div>
+
+    <div class="foot">
+      <p>Code.gs · 2.671 baris &nbsp;/&nbsp; Index.html · 8.761 baris</p>
+      <p>Nomor baris bisa bergeser sedikit seiring pembaruan — nama fungsi adalah rujukan yang stabil.</p>
+    </div>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var QUICK = [
+    { q: "Barcode itu digenerate dari kode mana?", a: "Index.html · bwip-js", href: "#s05" },
+    { q: "Formula sistem FIFO ada di file mana?", a: "Code.gs L2505 + Index.html", href: "#s10" },
+    { q: "Kenapa Stock Keeper tidak bisa buka Master Item?", a: "requireRole_() + ROLE_TABS", href: "#s02" },
+    { q: "KPI \"SKU Aktif\" itu hitungannya dari mana?", a: "Code.gs · getMasterStats()", href: "#s11" },
+    { q: "Kode [IB116] di database kenapa hilang di layar?", a: "stripCode() / stripCode_()", href: "#s03" },
+    { q: "Formula Sisa Stock di Kartu Stock?", a: "Code.gs · getStockCardData()", href: "#s06" },
+    { q: "Formula selisih Stock Opname?", a: "Code.gs · saveOpnameData()", href: "#s09" },
+    { q: "Foto item disimpan di mana — sheet atau Drive?", a: "Google Drive + ITEM_IMAGES", href: "#s04" },
+    { q: "Kenapa data setelah edit di spreadsheet kadang belum muncul?", a: "Cache — lihat masa berlakunya", href: "#s13" },
+    { q: "Kenapa halaman blank saat logout (sebelum diperbaiki)?", a: "_resetAppState() menggantikan reload()", href: "#s02" }
+  ];
+
+  var quickList = document.getElementById("quickList");
+  QUICK.forEach(function(item){
+    var a = document.createElement("a");
+    a.className = "quick-row"; a.href = item.href;
+    a.innerHTML = '<span class="quick-q">' + item.q + '</span>' +
+                  '<span class="quick-a">' + item.a + '</span>' +
+                  '<span class="quick-arrow">&rarr;</span>';
+    quickList.appendChild(a);
+  });
+
+  var sheets = Array.prototype.slice.call(document.querySelectorAll(".sheet"));
+  var rail = document.getElementById("railList");
+  sheets.forEach(function(sec){
+    var a = document.createElement("a");
+    a.href = "#" + sec.id;
+    a.innerHTML = '<span class="num">' + sec.querySelector(".sheet-num").textContent + '</span><span>' + sec.getAttribute("data-title") + '</span>';
+    a.dataset.target = sec.id;
+    rail.appendChild(a);
+  });
+  var railLinks = Array.prototype.slice.call(rail.querySelectorAll("a"));
+
+  if ("IntersectionObserver" in window) {
+    try {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (!en.isIntersecting) return;
+          railLinks.forEach(function(l){ l.classList.toggle("current", l.dataset.target === en.target.id); });
+        });
+      }, { rootMargin: "-15% 0px -70% 0px" });
+      sheets.forEach(function(s){ io.observe(s); });
+    } catch (e) {}
+  }
+
+  var qInput = document.getElementById("q");
+  var qClear = document.getElementById("qClear");
+  var activeFiles = { gs: true, html: true };
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+  var emptyState = document.getElementById("emptyState");
+
+  function cardFiles(card){
+    var refs = card.querySelectorAll(".ref");
+    var has = { gs: false, html: false };
+    refs.forEach(function(r){
+      if (r.classList.contains("gs")) has.gs = true;
+      if (r.classList.contains("html")) has.html = true;
+    });
+    if (!has.gs && !has.html) { has.gs = true; has.html = true; } // kartu tanpa ref (mis. hanya prosa) selalu tampil
+    return has;
+  }
+
+  function applyFilter(){
+    var term = qInput.value.trim().toLowerCase();
+    qClear.classList.toggle("show", term.length > 0);
+    var anyVisible = false;
+
+    sheets.forEach(function(sec){
+      var secCards = Array.prototype.slice.call(sec.querySelectorAll(".card"));
+      var visibleInSec = 0;
+      var sectionText = (sec.querySelector(".sheet-desc") ? sec.querySelector(".sheet-desc").textContent : "").toLowerCase();
+
+      if (secCards.length === 0) {
+        // sheet tanpa .card (mis. sheetmap/matrix) — tampil kalau cocok teks atau tak ada pencarian
+        var match = !term || sectionText.indexOf(term) !== -1 || sec.textContent.toLowerCase().indexOf(term) !== -1;
+        sec.style.display = match ? "" : "none";
+        if (match) anyVisible = true;
+        return;
+      }
+
+      secCards.forEach(function(card){
+        var files = cardFiles(card);
+        var fileOk = (files.gs && activeFiles.gs) || (files.html && activeFiles.html);
+        var textOk = !term || card.textContent.toLowerCase().indexOf(term) !== -1;
+        var show = fileOk && textOk;
+        card.style.display = show ? "" : "none";
+        if (show) visibleInSec++;
+      });
+
+      sec.style.display = visibleInSec > 0 ? "" : "none";
+      if (visibleInSec > 0) anyVisible = true;
+    });
+
+    // quick list ikut disaring hanya oleh teks (bukan filter file)
+    var quickRows = quickList.querySelectorAll(".quick-row");
+    quickRows.forEach(function(row){
+      var show = !term || row.textContent.toLowerCase().indexOf(term) !== -1;
+      row.style.display = show ? "" : "none";
+    });
+
+    emptyState.classList.toggle("show", !anyVisible && term.length > 0);
+  }
+
+  qInput.addEventListener("input", applyFilter);
+  qClear.addEventListener("click", function(){ qInput.value = ""; applyFilter(); qInput.focus(); });
+
+  document.querySelectorAll(".legend button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var f = btn.dataset.file;
+      // jangan biarkan kedua filter mati sekaligus
+      var otherActive = f === "gs" ? activeFiles.html : activeFiles.gs;
+      if (activeFiles[f] && !otherActive) return;
+      activeFiles[f] = !activeFiles[f];
+      btn.classList.toggle("active", activeFiles[f]);
+      applyFilter();
+    });
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (e.key === "/" && document.activeElement !== qInput) {
+      e.preventDefault(); qInput.focus();
+    }
+    if (e.key === "Escape" && document.activeElement === qInput) {
+      qInput.value = ""; applyFilter(); qInput.blur();
+    }
+  });
+})();
+</script>
